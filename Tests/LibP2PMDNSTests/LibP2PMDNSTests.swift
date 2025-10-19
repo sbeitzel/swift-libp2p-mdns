@@ -184,10 +184,10 @@ final class LibP2PMDNSTests: XCTestCase {
 
     func testCreateTextRecord2() throws {
         var txtRecord = TXTRecordRef()
-        var buffer = Data()
-        TXTRecordCreate(&txtRecord, 1, &buffer)
-        var value = "1234"
-        TXTRecordSetValue(&txtRecord, "test", UInt8(value.bytes.count), &value)
+        TXTRecordCreate(&txtRecord, 0, nil)
+        let value = "1234"
+        var valueBytes = value.bytes
+        TXTRecordSetValue(&txtRecord, "test", UInt8(valueBytes.count), &valueBytes)
 
         print(txtRecord)
         print(TXTRecordGetLength(&txtRecord))

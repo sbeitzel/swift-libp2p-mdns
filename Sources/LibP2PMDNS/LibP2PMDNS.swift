@@ -587,15 +587,16 @@ public class MulticastPeerDiscovery: Discovery, PeerDiscovery, LifecycleHandler 
 
             /// Create a TxtRecord and append any necessary data (aka our listening addresses, including port and peerid...)
             var txtRecord = TXTRecordRef()
-            var buffer = Data()
-            TXTRecordCreate(&txtRecord, 1, &buffer)
+            // if we pass in nil, then TXTRecordCreate will allocate memory as needed
+            TXTRecordCreate(&txtRecord, 0, nil)
             /// For each listening address, append the protocol (key) and port (value) to the txt record
             for ma in self.listeningAddresses {
                 if let tcp = ma.tcpAddress {
                     self.logger.trace("Adding tcp/\(tcp.port) to text record")
                     //TXTRecordSetValue(&txtRecord, "tcp", UInt8(tcp.port.bytes.count), &tcp.port)
-                    var port: String = "\(tcp.port)"
-                    TXTRecordSetValue(&txtRecord, "tcp", UInt8(port.bytes.count), &port)
+                    let port: String = "\(tcp.port)"
+                    var portBytes: [UInt8] = port.bytes
+                    TXTRecordSetValue(&txtRecord, "tcp", UInt8(portBytes.count), &portBytes)
                 }
                 //                else if let udp = ma.udpAddress {
                 //                    self.logger.trace("Adding udp/\(udp.port) to text record")
