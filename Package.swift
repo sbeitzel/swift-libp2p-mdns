@@ -19,7 +19,7 @@ let package = Package(
     name: "swift-libp2p-mdns",
     platforms: [
         .macOS(.v10_15),
-        .iOS(.v13),
+        .iOS("18.0.0"), // TODO: use a constant like `.v18` when one exists -- SWB 2025-10-18
     ],
     products: [
         // Products define the executables and libraries a package produces, and make them visible to other packages.
@@ -32,16 +32,16 @@ let package = Package(
         // Dependencies declare other packages that this package depends on.
 
         // LibP2P Core Modules
-        .package(url: "https://github.com/swift-libp2p/swift-libp2p.git", .upToNextMinor(from: "0.2.0")),
+        .package(url: "https://github.com/sbeitzel/swift-libp2p.git", .branch("main")),
 
         // DNS Support for mDNS
         .package(url: "https://github.com/Bouke/DNS.git", .upToNextMajor(from: "1.0.0")),
 
         // LibP2P MPLEX
-        .package(url: "https://github.com/swift-libp2p/swift-libp2p-mplex.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/sbeitzel/swift-libp2p-mplex.git", .branch("feature/update_data")),
 
         // LibP2P PlaintextV2
-        .package(url: "https://github.com/swift-libp2p/swift-libp2p-plaintext.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/sbeitzel/swift-libp2p-plaintext.git", .branch("feature/update_data")),
     ],
     targets: [
         // Targets are the basic building blocks of a package. A target can define a module or a test suite.
